@@ -38,7 +38,7 @@ void printForecastTemperature(Display &display, const String &text, int columnLe
 template <typename Display>
 void printRainEstimate(Display &display, const char *value, int columnLeft, uint16_t color) {
     const bool available = value[0] != '\0';
-    const String text = available ? "~" + String(atof(value), 0) + "%" : String("--");
+    const String text = available ? String(atof(value), 0) + "%" : String("--");
     int16_t bx, by;
     uint16_t bw, bh;
     display.setFont(&FreeSans9pt7b);
@@ -47,7 +47,7 @@ void printRainEstimate(Display &display, const char *value, int columnLeft, uint
     const int gap = available ? 4 : 0;
     const int left = columnLeft + (FORECAST_COLUMN_WIDTH - iconWidth - gap - bw) / 2;
     if (available) {
-        // Droplet plus '~' marks an estimated chance of rain, not an API probability.
+        // Droplet marks the estimated chance of rain, not an API probability.
         display.fillTriangle(left + 4, 284, left, 291, left + 8, 291, color);
         display.fillCircle(left + 4, 292, 4, color);
     }
