@@ -36,7 +36,8 @@ void printForecastTemperature(Display &display, const String &text, int columnLe
 }
 
 template <typename Display>
-void printRainEstimate(Display &display, const char *value, int columnLeft, uint16_t color) {
+void printRainEstimate(Display &display, const char *value, int columnLeft, uint16_t color,
+                       bool snow = false) {
     const bool available = value[0] != '\0';
     const String text = available ? String(atof(value), 0) + "%" : String("--");
     int16_t bx, by;
@@ -47,9 +48,18 @@ void printRainEstimate(Display &display, const char *value, int columnLeft, uint
     const int gap = available ? 4 : 0;
     const int left = columnLeft + (FORECAST_COLUMN_WIDTH - iconWidth - gap - bw) / 2;
     if (available) {
-        // Droplet marks the estimated chance of rain, not an API probability.
-        display.fillTriangle(left + 4, 284, left, 291, left + 8, 291, color);
-        display.fillCircle(left + 4, 292, 4, color);
+        if (snow) {
+            // Snowflake when snow (or rain with snow) is forecast for the day.
+            const int cx = left + 4, cy = 290;
+            display.drawLine(cx - 5, cy, cx + 5, cy, color);
+            display.drawLine(cx, cy - 5, cx, cy + 5, color);
+            display.drawLine(cx - 4, cy - 4, cx + 4, cy + 4, color);
+            display.drawLine(cx - 4, cy + 4, cx + 4, cy - 4, color);
+        } else {
+            // Droplet marks the estimated chance of rain, not an API probability.
+            display.fillTriangle(left + 4, 284, left, 291, left + 8, 291, color);
+            display.fillCircle(left + 4, 292, 4, color);
+        }
     }
     display.setCursor(left + iconWidth + gap - bx, 297);
     display.print(text);
@@ -82,7 +92,10 @@ void printForecast(Display &display, const Prediction &weatherPrediction,
         // Icon
         display.drawBitmap(x_cursor + 7, 240, iconFor(dayAvailable ? day.iconCode : 0), 40, 40, color);
 
-        printRainEstimate(display, dayAvailable ? day.rainProbability : "", columnLeft, color);
+        // Meteosource icons 16-24 and 34-36 are snow, rain-and-snow or freezing rain.
+        const int code = dayAvailable ? day.iconCode : 0;
+        const bool snow = (code >= 16 && code <= 24) || (code >= 34 && code <= 36);
+        printRainEstimate(display, dayAvailable ? day.rainProbability : "", columnLeft, color, snow);
     }
 }
 
