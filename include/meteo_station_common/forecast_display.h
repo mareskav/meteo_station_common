@@ -29,7 +29,7 @@ struct ForecastFonts {
     const GFXfont *rain = nullptr;                  // rain %; nullptr = same as `value`
 
     // Layout. The defaults reproduce the original FreeSans layout.
-    int dayX = 10;            // day name offset from the column's left edge
+    int dayX = 10;            // day name offset from the column's left edge; -1 = centered
     int tempBaseline = 235;   // max/min temperature baseline
     int iconY = 240;          // top of the 40x40 weather icon
     int rainBaseline = 297;   // rain % baseline
@@ -137,9 +137,17 @@ void printForecast(Display &display, const Prediction &weatherPrediction,
         const String minTemp = formatForecastTemp(day.minTemp);
 
         // Day
-        display.setCursor(columnLeft + fonts.dayX, y_cursor);
+        const char *dayText = dayAvailable ? day.day : "--";
         display.setFont(fonts.day);
-        display.print(dayAvailable ? day.day : "--");
+        int dayLeft = columnLeft + fonts.dayX;
+        if (fonts.dayX < 0) {
+            int16_t dbx, dby;
+            uint16_t dbw, dbh;
+            display.getTextBounds(dayText, 0, 0, &dbx, &dby, &dbw, &dbh);
+            dayLeft = columnLeft + (FORECAST_COLUMN_WIDTH - (int)dbw) / 2 - dbx;
+        }
+        display.setCursor(dayLeft, y_cursor);
+        display.print(dayText);
 
         // Max / min temp
         printForecastTemperature(display, maxTemp, minTemp, columnLeft, fonts);
