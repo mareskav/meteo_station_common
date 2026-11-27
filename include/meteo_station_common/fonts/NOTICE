@@ -1,0 +1,7 @@
+The Ui*.h bitmap fonts in this directory are 1-bit renderings (Windows-1250,
+0x20-0xFF) of Selawik Bold and Selawik Semibold, copyright 2015 Microsoft
+Corporation, licensed under the SIL Open Font License 1.1 (see OFL.txt).
+
+Because they are modified versions of the font software, they are published
+under the neutral names "Ui_Bold*" / "Ui_Semibold*" and do not use the
+Reserved Font Name. Regenerate or add sizes with tools/gen_fonts.py.
