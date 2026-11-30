@@ -35,6 +35,8 @@ struct ForecastFonts {
     int rainBaseline = 297;   // rain % baseline
     int slashGap = -1;        // px around the slash; -1 = plain " / " with spaces
     bool rainBold = false;    // print rain % twice, 1 px apart, for a wider stroke
+    int lineY = 180;          // top of the 2 px line above the forecast
+    int dayBaseline = 205;    // day name baseline
 };
 
 // Whole-degree temperature text; "--" when unavailable. Rounding to an integer first
@@ -107,7 +109,7 @@ void printRainEstimate(Display &display, const char *value, int columnLeft, uint
     const int left = columnLeft + (FORECAST_COLUMN_WIDTH - iconWidth - gap - bw) / 2;
     if (available && snow) {
         // Snowflake when snow (or rain with snow) is forecast for the day.
-        const int cx = left + 4, cy = 290;
+        const int cx = left + 4, cy = fonts.rainBaseline - 8; // centred on the digits
         display.drawLine(cx - 5, cy, cx + 5, cy, color);
         display.drawLine(cx, cy - 5, cx, cy + 5, color);
         display.drawLine(cx - 4, cy - 4, cx + 4, cy + 4, color);
@@ -123,13 +125,13 @@ template <typename Display, typename Prediction, typename IconFor>
 void printForecast(Display &display, const Prediction &weatherPrediction,
                    IconFor iconFor, uint16_t color,
                    const ForecastFonts &fonts = ForecastFonts{}) {
-    display.drawLine(0, 180, 400, 180, color);
-    display.drawLine(0, 181, 400, 181, color); // bigger 2 px line
+    display.drawLine(0, fonts.lineY, 400, fonts.lineY, color);
+    display.drawLine(0, fonts.lineY + 1, 400, fonts.lineY + 1, color); // bigger 2 px line
 
     for (int i = 0; i < FORECAST_DAYS; i++) {
         const int columnLeft = FORECAST_COLUMN_WIDTH * i;
         const int x_cursor = columnLeft + 10;
-        const int y_cursor = 205;
+        const int y_cursor = fonts.dayBaseline;
 
         const auto &day = weatherPrediction.fiveDays[i];
         const bool dayAvailable = day.day[0] != '\0';

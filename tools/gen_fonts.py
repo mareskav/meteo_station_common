@@ -23,7 +23,10 @@ def gen(ttf, style, out_dir, dh):
     bm = bytearray()
     gl = []
     for c in range(0x20, 0x100):
-        ch = bytes([c]).decode("cp1250", errors="replace") if not 0x7F <= c <= 0x9F else " "
+        try:
+            ch = bytes([c]).decode("cp1250") if c != 0x7F else " "
+        except UnicodeDecodeError:  # 0x7F, 0x81, 0x83, 0x88, 0x90, 0x98 are undefined
+            ch = " "
         adv = int(round(f.getlength(ch))) if ch != " " or c == 0x20 else 0
         img = Image.new("L", (120, 120), 255)
         d = ImageDraw.Draw(img)

@@ -4,7 +4,8 @@
 // two value columns, five-day forecast). It has no global `display` and no
 // project config: the caller passes the GxEPD2/Adafruit_GFX display and plain
 // data, so every display project looks the same and differs only in data and
-// Options. See examples/print_display_template.h for a 30-line project adapter.
+// Options. A project adapter is ~15 lines: build two SideData, set Options,
+// call Renderer::draw() and Renderer::forecast() (see meteo_station_chotebor_home).
 //
 // Text is Windows-1250 (see fonts/NOTICE); strings with diacritics are written
 // as "\xEC"-style escapes.
@@ -63,20 +64,31 @@ inline String batteryPercentText(float voltage) {
 // One-decimal number with a Czech decimal comma; "--" when the value is empty.
 inline String formatDecimal(const String &raw) {
     if (!raw.length()) return String("--");
-    String s = String(raw.toFloat(), 1);
+    const float v = raw.toFloat();
+    if (isnan(v)) return String("--");
+    String s = String(v, 1);
+    if (s == "-0.0") s = "0.0"; // a tiny negative value must not print as -0,0
     s.replace('.', ',');
     return s;
 }
 
-// Relative humidity as a whole percent, clamped to 0..100.
+// Relative humidity, one decimal with a comma, clamped to 0..100; 100 is shown as "100".
 inline String formatHumidity(const String &raw) {
     if (!raw.length()) return String("--");
-    return String(constrain(lround(raw.toFloat()), 0L, 100L));
+    float v = raw.toFloat();
+    if (isnan(v)) return String("--");
+    v = constrain(v, 0.0f, 100.0f);
+    if (v >= 99.95f) return String("100"); // never "100,0"
+    String s = String(v, 1);
+    s.replace('.', ',');
+    return s;
 }
 
 inline String formatWhole(const String &raw) {
     if (!raw.length()) return String("--");
-    return String(lround(raw.toFloat()));
+    const float v = raw.toFloat();
+    if (isnan(v)) return String("--");
+    return String(lround(v));
 }
 
 // "23.5. 02:24" -> "23.5. 2:24"
@@ -91,10 +103,13 @@ inline String stripLeadingZeroHour(const String &dt) {
     return dt;
 }
 
+inline constexpr int kForecastLineY = 177; // value columns end here
+
 inline ForecastFonts forecastFonts() {
     return ForecastFonts{&Ui_Bold14px, &Ui_Semibold18px, &Ui_Semibold13px, &Ui_Semibold16px,
-                         /*dayX*/ -1, /*tempBaseline*/ 233, /*iconY*/ 237,
-                         /*rainBaseline*/ 299, /*slashGap*/ 3, /*rainBold*/ true};
+                         /*dayX*/ -1, /*tempBaseline*/ 230, /*iconY*/ 234,
+                         /*rainBaseline*/ 294, /*slashGap*/ 3, /*rainBold*/ true,
+                         /*lineY*/ kForecastLineY, /*dayBaseline*/ 202};
 }
 
 template <typename Display>
@@ -107,8 +122,8 @@ public:
         batteryEntry(opt.leftLabel, 3, left.batteryVoltage, 160);
         batteryEntry(opt.rightLabel, 207, right.batteryVoltage, 360);
         column(left, 0, 5, 155, opt.leftExtraIcon, opt.leftExtraUnit);
-        display.drawLine(200, 35, 200, 180, kBlack);
-        display.drawLine(201, 35, 201, 180, kBlack); // 2 px line
+        display.drawLine(200, 35, 200, kForecastLineY, kBlack);
+        display.drawLine(201, 35, 201, kForecastLineY, kBlack); // 2 px line
         column(right, 205, 210, 150, opt.rightExtraIcon, opt.rightExtraUnit);
     }
 

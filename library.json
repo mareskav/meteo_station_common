@@ -1,6 +1,6 @@
 {
   "name": "MeteoStationCommon",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared ESP32 helpers for meteo station projects.",
   "keywords": ["esp32", "platformio", "meteo", "ota", "wifi"],
   "repository": {
@@ -12,7 +12,7 @@
       "name": "Vaclav Mares"
     }
   ],
-  "license": "MIT",
+  "license": "MIT AND OFL-1.1",
   "frameworks": ["arduino"],
   "platforms": ["espressif32"],
   "dependencies": [

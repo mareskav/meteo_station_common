@@ -1,5 +1,5 @@
 The Ui*.h bitmap fonts in this directory are 1-bit renderings (Windows-1250,
-0x20-0xFF) of Selawik Bold and Selawik Semibold, copyright 2015 Microsoft
+0x20-0xFF except the undefined codes 0x7F, 0x81, 0x83, 0x88, 0x90, 0x98) of Selawik Bold and Selawik Semibold, copyright 2015 Microsoft
 Corporation, licensed under the SIL Open Font License 1.1 (see OFL.txt).
 
 Because they are modified versions of the font software, they are published
