@@ -109,7 +109,8 @@ inline ForecastFonts forecastFonts() {
     return ForecastFonts{&Ui_Bold14px, &Ui_Semibold18px, &Ui_Semibold13px, &Ui_Semibold16px,
                          /*dayX*/ -1, /*tempBaseline*/ 230, /*iconY*/ 234,
                          /*rainBaseline*/ 294, /*slashGap*/ 3, /*rainBold*/ true,
-                         /*lineY*/ kForecastLineY, /*dayBaseline*/ 202};
+                         /*lineY*/ kForecastLineY, /*dayBaseline*/ 202,
+                         /*firstColumnShift*/ 0};
 }
 
 template <typename Display>

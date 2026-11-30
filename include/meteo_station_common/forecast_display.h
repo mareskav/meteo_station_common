@@ -37,6 +37,7 @@ struct ForecastFonts {
     bool rainBold = false;    // print rain % twice, 1 px apart, for a wider stroke
     int lineY = 180;          // top of the 2 px line above the forecast
     int dayBaseline = 205;    // day name baseline
+    int firstColumnShift = 0; // px shift of the first day column (negative = left)
 };
 
 // Whole-degree temperature text; "--" when unavailable. Rounding to an integer first
@@ -129,7 +130,7 @@ void printForecast(Display &display, const Prediction &weatherPrediction,
     display.drawLine(0, fonts.lineY + 1, 400, fonts.lineY + 1, color); // bigger 2 px line
 
     for (int i = 0; i < FORECAST_DAYS; i++) {
-        const int columnLeft = FORECAST_COLUMN_WIDTH * i;
+        const int columnLeft = FORECAST_COLUMN_WIDTH * i + (i == 0 ? fonts.firstColumnShift : 0);
         const int x_cursor = columnLeft + 10;
         const int y_cursor = fonts.dayBaseline;
 
