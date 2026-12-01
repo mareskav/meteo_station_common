@@ -38,6 +38,7 @@ struct ForecastFonts {
     int lineY = 180;          // top of the 2 px line above the forecast
     int dayBaseline = 205;    // day name baseline
     int firstColumnShift = 0; // px shift of the first day column (negative = left)
+    bool dayBold = false;     // print day name twice, 1 px apart, for a wider stroke
 };
 
 // Whole-degree temperature text; "--" when unavailable. Rounding to an integer first
@@ -149,8 +150,10 @@ void printForecast(Display &display, const Prediction &weatherPrediction,
             display.getTextBounds(dayText, 0, 0, &dbx, &dby, &dbw, &dbh);
             dayLeft = columnLeft + (FORECAST_COLUMN_WIDTH - (int)dbw) / 2 - dbx;
         }
-        display.setCursor(dayLeft, y_cursor);
-        display.print(dayText);
+        for (int dx = 0; dx <= (fonts.dayBold ? 1 : 0); dx++) {
+            display.setCursor(dayLeft + dx, y_cursor);
+            display.print(dayText);
+        }
 
         // Max / min temp
         printForecastTemperature(display, maxTemp, minTemp, columnLeft, fonts);
