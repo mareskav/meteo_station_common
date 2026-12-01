@@ -108,7 +108,7 @@ inline constexpr int kForecastLineY = 177; // value columns end here
 inline ForecastFonts forecastFonts() {
     return ForecastFonts{&Ui_Bold14px, &Ui_Semibold18px, &Ui_Semibold13px, &Ui_Semibold16px,
                          /*dayX*/ -1, /*tempBaseline*/ 230, /*iconY*/ 234,
-                         /*rainBaseline*/ 294, /*slashGap*/ 3, /*rainBold*/ true,
+                         /*rainBaseline*/ 294, /*slashGap*/ 3, /*rainBold*/ false,
                          /*lineY*/ kForecastLineY, /*dayBaseline*/ 202,
                          /*firstColumnShift*/ -4};
 }
