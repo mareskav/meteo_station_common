@@ -39,6 +39,7 @@ struct ForecastFonts {
     int dayBaseline = 205;    // day name baseline
     int firstColumnShift = 0; // px shift of the first day column (negative = left)
     bool dayBold = false;     // print day name twice, 1 px apart, for a wider stroke
+    int dayShift = 0;         // px shift of every day name (negative = left)
 };
 
 // Whole-degree temperature text; "--" when unavailable. Rounding to an integer first
@@ -143,12 +144,12 @@ void printForecast(Display &display, const Prediction &weatherPrediction,
         // Day
         const char *dayText = dayAvailable ? day.day : "--";
         display.setFont(fonts.day);
-        int dayLeft = columnLeft + fonts.dayX;
+        int dayLeft = columnLeft + fonts.dayX + fonts.dayShift;
         if (fonts.dayX < 0) {
             int16_t dbx, dby;
             uint16_t dbw, dbh;
             display.getTextBounds(dayText, 0, 0, &dbx, &dby, &dbw, &dbh);
-            dayLeft = columnLeft + (FORECAST_COLUMN_WIDTH - (int)dbw) / 2 - dbx;
+            dayLeft = columnLeft + (FORECAST_COLUMN_WIDTH - (int)dbw) / 2 - dbx + fonts.dayShift;
         }
         for (int dx = 0; dx <= (fonts.dayBold ? 1 : 0); dx++) {
             display.setCursor(dayLeft + dx, y_cursor);
