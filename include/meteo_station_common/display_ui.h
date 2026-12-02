@@ -110,7 +110,7 @@ inline ForecastFonts forecastFonts() {
                          /*dayX*/ -1, /*tempBaseline*/ 230, /*iconY*/ 234,
                          /*rainBaseline*/ 294, /*slashGap*/ 3, /*rainBold*/ true,
                          /*lineY*/ kForecastLineY, /*dayBaseline*/ 202,
-                         /*firstColumnShift*/ -4, /*dayBold*/ true, /*dayShift*/ -2};
+                         /*firstColumnShift*/ -4, /*dayBold*/ true, /*dayShift*/ -2, /*columnPitch*/ 78};
 }
 
 template <typename Display>

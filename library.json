@@ -1,6 +1,6 @@
 {
   "name": "MeteoStationCommon",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Shared ESP32 helpers for meteo station projects.",
   "keywords": ["esp32", "platformio", "meteo", "ota", "wifi"],
   "repository": {
